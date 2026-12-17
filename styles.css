@@ -57,6 +57,10 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .grid { display: grid; gap: 32px; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+.grid-5 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+.grid-5 .product-photo { aspect-ratio: 1 / 1; }
+.grid-5 .product-name { font-size: 19px; }
+.swatch { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); }
 .product { display: flex; flex-direction: column; gap: 9px; }
 .product-photo { aspect-ratio: 4 / 5; background: var(--tile); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; overflow: hidden; }
 .grid-4 .product-photo { aspect-ratio: 1 / 1; }
