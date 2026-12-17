@@ -123,3 +123,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .band-bar { padding: 20px; }
   .addon-buy { width: 100%; justify-content: space-between; }
 }
+
+.shade-chips { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.shade-chips li { border: 1px solid var(--line); background: #fff; padding: 6px 12px; font-size: 13px; letter-spacing: .04em; }
