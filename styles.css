@@ -126,3 +126,8 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 
 .shade-chips { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .shade-chips li { border: 1px solid var(--line); background: #fff; padding: 6px 12px; font-size: 13px; letter-spacing: .04em; }
+
+.social { display: flex; gap: 12px; margin: 6px 0 4px; }
+.social a { width: 40px; height: 40px; border-radius: 50%; background: var(--black); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: opacity .2s; }
+.social a:hover { opacity: .75; }
+.social svg { width: 20px; height: 20px; }
