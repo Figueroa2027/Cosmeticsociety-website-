@@ -195,3 +195,4 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .band img { position: static; height: auto; object-fit: contain; }
   .band-bar { position: static; justify-content: center; padding: 16px 20px 24px; }
 }
+.copyright a { color: inherit; text-decoration: underline; }
