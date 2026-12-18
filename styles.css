@@ -181,3 +181,4 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .about { padding-top: 56px; }
 
 .about { background: #F8F4EE; }
+.band .btn-light { background: var(--black); color: #fff; border-color: var(--black); }
