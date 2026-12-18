@@ -1,7 +1,7 @@
 :root {
   --black: #0F0D0C;
   --white: #FFFFFF;
-  --ground: #F8F7F5;
+  --ground: #FCFAF7;
   --soft: #EFECE9;
   --tile: #F1EFEC;
   --line: #E2DEDA;
@@ -51,7 +51,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .band-tag { background: var(--black); color: var(--white); padding: 12px 20px; font-size: 11px; font-weight: 700; letter-spacing: .24em; }
 
 /* Shop */
-.shop { background: var(--white); padding: 88px 0; }
+.shop { background: var(--ground); padding: 88px 0; }
 .section-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 48px; }
 .section-head h2 { font-size: clamp(34px, 4vw, 44px); }
 .grid { display: grid; gap: 32px; }
@@ -167,7 +167,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .hero-light .hero-overlay h1 { color: var(--black); }
 .hero-light .hero-overlay .lead { color: var(--text); }
 .hero-light .btn-light { background: var(--black); color: #fff; border-color: var(--black); }
-@media (max-width: 900px) { .hero-light .hero-overlay { width: auto; background: #F4ECE6; padding: 32px 20px 40px; } }
+@media (max-width: 900px) { .hero-light .hero-overlay { width: auto; background: #F5EBE0; padding: 32px 20px 40px; } }
 
 .shop-cont { padding-top: 0; }
 .shop-cont .liners:first-child { margin-top: 72px; }
@@ -179,3 +179,5 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .band-bar { justify-content: flex-end; }
 .soon { padding-bottom: 56px; }
 .about { padding-top: 56px; }
+
+.about { background: #F8F4EE; }
