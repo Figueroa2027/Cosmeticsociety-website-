@@ -131,3 +131,22 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .social a { width: 40px; height: 40px; border-radius: 50%; background: var(--black); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: opacity .2s; }
 .social a:hover { opacity: .75; }
 .social svg { width: 20px; height: 20px; }
+
+/* Full-width hero with text over the photo */
+.hero-full { position: relative; background: var(--black); }
+.hero-full img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.hero-full::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,13,12,.72) 0%, rgba(15,13,12,.45) 22%, rgba(15,13,12,0) 40%); pointer-events: none; }
+.hero-overlay { position: absolute; top: 0; bottom: 0; left: 0; width: min(30%, 420px); padding: 0 0 0 clamp(20px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 14px; color: #fff; }
+.hero-overlay .eyebrow { color: rgba(255,255,255,.8); margin: 0; font-size: 11px; }
+.hero-overlay h1 { color: #fff; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.08; margin: 0; }
+.hero-overlay .lead { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.88); }
+.hero-overlay .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn-light { background: #fff; color: var(--black); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .hero-full::before { display: none; }
+  .hero-overlay { position: static; width: auto; padding: 32px 20px 40px; }
+}
+.hero-overlay { justify-content: flex-start; padding-top: 6%; }
+.hero-overlay .hero-actions .btn { padding: 12px 18px; font-size: 11px; letter-spacing: .16em; }
+@media (max-width: 900px) { .hero-overlay { padding-top: 32px; } }
