@@ -160,3 +160,11 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .about-text .eyebrow { margin: 0; }
 .about-text .btn { margin-top: 8px; }
 @media (max-width: 640px) { .about { padding: 64px 20px; } .about-grid { gap: 32px; } }
+
+/* Light hero variant (peach background photo): dark text, no dark shade */
+.hero-light::before { display: none; }
+.hero-light .hero-overlay { width: min(25%, 380px); color: var(--black); padding-top: 0; justify-content: center; }
+.hero-light .hero-overlay h1 { color: var(--black); }
+.hero-light .hero-overlay .lead { color: var(--text); }
+.hero-light .btn-light { background: var(--black); color: #fff; border-color: var(--black); }
+@media (max-width: 900px) { .hero-light .hero-overlay { width: auto; background: #F6E3D3; padding: 32px 20px 40px; } }
