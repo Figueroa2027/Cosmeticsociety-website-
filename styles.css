@@ -167,7 +167,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .hero-light .hero-overlay h1 { color: var(--black); }
 .hero-light .hero-overlay .lead { color: var(--text); }
 .hero-light .btn-light { background: var(--black); color: #fff; border-color: var(--black); }
-@media (max-width: 900px) { .hero-light .hero-overlay { width: auto; background: #F6E3D3; padding: 32px 20px 40px; } }
+@media (max-width: 900px) { .hero-light .hero-overlay { width: auto; background: #F4ECE6; padding: 32px 20px 40px; } }
 
 .shop-cont { padding-top: 0; }
 .shop-cont .liners:first-child { margin-top: 72px; }
