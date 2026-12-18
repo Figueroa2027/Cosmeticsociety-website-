@@ -171,3 +171,11 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 
 .shop-cont { padding-top: 0; }
 .shop-cont .liners:first-child { margin-top: 72px; }
+
+/* Enid tweaks 2026-12-18 */
+.hero-light .hero-overlay { width: min(30%, 440px); gap: 18px; }
+.hero-light .hero-overlay h1 { font-size: clamp(32px, 3.5vw, 50px); }
+.hero-light .hero-overlay .hero-actions .btn { padding: 15px 30px; font-size: 12px; }
+.band-bar { justify-content: flex-end; }
+.soon { padding-bottom: 56px; }
+.about { padding-top: 56px; }
