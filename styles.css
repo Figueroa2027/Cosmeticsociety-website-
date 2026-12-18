@@ -189,3 +189,9 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .hero-light .hero-overlay h1 { font-size: 34px; }
   .hero-light img { aspect-ratio: auto; }
 }
+/* Phones: show the whole lip liner photo (no zoom/crop), button underneath */
+@media (max-width: 640px) {
+  .band { aspect-ratio: auto; background: #EAD5C5; }
+  .band img { position: static; height: auto; object-fit: contain; }
+  .band-bar { position: static; justify-content: center; padding: 16px 20px 24px; }
+}
