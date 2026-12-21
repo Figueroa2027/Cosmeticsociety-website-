@@ -214,28 +214,27 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .about-logo .logo u { border-bottom-width: 2px; padding-bottom: 4px; }
 @media (max-width: 640px) { .about-logo { aspect-ratio: 1 / 1; } }
 
-/* The Bold Collection (eyeliner feature) */
-.bold { margin-top: 96px; }
-.bold-head { margin-bottom: 36px; }
-.bold-head .eyebrow, .bold-head h2, .bold-head .body { margin: 0; }
-.bold-head h2 { font-size: clamp(28px, 3.4vw, 42px); }
-.bold-head .body { color: var(--muted); font-size: 16px; }
-.bold-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 1000px; margin: 0 auto; }
-.bold-main { aspect-ratio: 4 / 5; overflow: hidden; background: #EADED2; }
-.bold-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bold-side { display: flex; flex-direction: column; gap: 24px; }
-.bold-thumbs { display: flex; flex-direction: column; gap: 16px; }
-.bold-thumbs button { display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--black); }
-.bold-thumbs img { width: 140px; height: 140px; object-fit: cover; display: block; border: 1px solid var(--line); flex: none; }
-.bold-thumbs span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.bold-thumbs button.on img { border: 2px solid var(--black); }
-.bold-side .btn { align-self: flex-start; }
+/* The Bold Collection (eyeliner feature): full-width banner + two clickable tiles */
+.bold-band { position: relative; width: 100%; aspect-ratio: 24 / 11; max-height: 720px; overflow: hidden; background: #F3DED1; }
+.bold-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
+.bold-band-text { position: absolute; top: 0; bottom: 0; left: 0; width: min(40%, 480px); padding-left: clamp(20px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+.bold-band-text .eyebrow, .bold-band-text h2, .bold-band-text .body { margin: 0; }
+.bold-band-text h2 { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.08; }
+.bold-band-text .body { color: var(--text); font-size: 16px; }
+.bold-band-text .btn { margin-top: 8px; }
+.bold-extras { display: flex; justify-content: center; gap: 24px; margin: 48px 0 72px; }
+.bold-tile { flex: 0 1 260px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; gap: 10px; font: inherit; color: var(--black); }
+.bold-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .3s; }
+.bold-tile:hover img { transform: scale(1.03); }
+.bold-tile span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.lightbox { position: fixed; inset: 0; background: rgba(15,13,12,.85); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 88vh; width: auto; height: auto; }
+.lightbox-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 40px; line-height: 1; cursor: pointer; }
 @media (max-width: 760px) {
-  .bold { margin-top: 64px; }
-  .bold-layout { grid-template-columns: 1fr; gap: 16px; }
-  .bold-thumbs { flex-direction: row; gap: 10px; }
-  .bold-thumbs button { flex: 1; flex-direction: column; align-items: stretch; gap: 6px; text-align: center; }
-  .bold-thumbs img { width: 100%; height: auto; aspect-ratio: 1; }
-  .bold-thumbs span { font-size: 10px; letter-spacing: .1em; }
-  .bold-side .btn { align-self: center; }
+  .bold-band { aspect-ratio: auto; max-height: none; }
+  .bold-band img { position: static; height: auto; aspect-ratio: 4 / 3; object-position: 66% center; }
+  .bold-band-text { position: static; width: auto; padding: 28px 20px 8px; align-items: center; text-align: center; }
+  .bold-extras { gap: 12px; margin: 24px 0 48px; }
+  .bold-tile span { font-size: 10px; }
 }
