@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221m">
+<link rel="stylesheet" href="styles.css?v=20261221n">
 </head>
 <body id="top">
 
@@ -70,7 +70,8 @@
           <a class="btn btn-dark" href="https://thecosmeticsociety.square.site/product/rich-standard-lip-gloss/2MOX3HVV2VXSZTV6RX3RUMO4" target="_blank" rel="noopener">Buy now</a>
         </article>
         <article class="product">
-          <div class="product-photo">Photo coming soon</div>
+          <div class="product-photo"><img class="main-pic" src="images/elevated-glow-01.jpg" alt="Elevated Glow clear shimmer lip gloss"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/elevated-glow-01.jpg" data-alt="Elevated Glow clear shimmer lip gloss" aria-label="Elevated Glow clear shimmer lip gloss"><img src="images/elevated-glow-01.jpg" alt=""></button><button type="button" data-src="images/elevated-glow-02.jpg" data-alt="Elevated Glow lip gloss with doe-foot applicator" aria-label="Elevated Glow lip gloss with doe-foot applicator"><img src="images/elevated-glow-02.jpg" alt=""></button><button type="button" data-src="images/elevated-glow-03.jpg" data-alt="Elevated Glow clear gloss swatch showing fine shimmer on skin" aria-label="Elevated Glow clear gloss swatch showing fine shimmer on skin"><img src="images/elevated-glow-03.jpg" alt=""></button></div>
           <h3 class="product-name">Elevated Glow</h3>
           <span class="product-type">Lip gloss · Tan</span>
           <span class="price">$18</span>
@@ -126,7 +127,8 @@
         </div>
         <div class="grid grid-4">
           <article class="product">
-            <div class="product-photo">Photo coming soon</div>
+            <div class="product-photo sq"><img class="main-pic" src="images/bare-minimum-01.jpg" alt="Bare Minimum nude lip liner with sharpened tip and cap alongside"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/bare-minimum-01.jpg" data-alt="Bare Minimum nude lip liner with sharpened tip and cap alongside" aria-label="Bare Minimum nude lip liner with sharpened tip and cap alongside"><img src="images/bare-minimum-01.jpg" alt=""></button><button type="button" data-src="images/bare-minimum-02.jpg" data-alt="Bare Minimum lip liner with cap on" aria-label="Bare Minimum lip liner with cap on"><img src="images/bare-minimum-02.jpg" alt=""></button><button type="button" data-src="images/bare-minimum-03.jpg" data-alt="Bare Minimum peach nude liner swatched on skin" aria-label="Bare Minimum peach nude liner swatched on skin"><img src="images/bare-minimum-03.jpg" alt=""></button></div>
             <h3 class="product-name">Bare Minimum</h3>
             <span class="price">$12</span>
             <a class="btn btn-outline" href="https://thecosmeticsociety.square.site/product/bare-minimum-lip-liner/TUJFCCBDKMY2UWVC5AFLYRSV" target="_blank" rel="noopener">Buy now</a>
@@ -148,7 +150,8 @@
         </div>
 
         <div class="addon">
-          <div class="product-photo">Photo</div>
+          <div class="addon-gallery"><div class="product-photo sq"><img class="main-pic" src="images/sharpener-01.jpg" alt="The Cosmetic Society blush pink dual pencil sharpener"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/sharpener-01.jpg" data-alt="The Cosmetic Society blush pink dual pencil sharpener" aria-label="The Cosmetic Society blush pink dual pencil sharpener"><img src="images/sharpener-01.jpg" alt=""></button><button type="button" data-src="images/sharpener-02.jpg" data-alt="Small and large pencil openings" aria-label="Small and large pencil openings"><img src="images/sharpener-02.jpg" alt=""></button><button type="button" data-src="images/sharpener-03.jpg" data-alt="Sliding cover pulled back to show both blades" aria-label="Sliding cover pulled back to show both blades"><img src="images/sharpener-03.jpg" alt=""></button></div></div>
           <div class="addon-text">
             <h3 class="product-name" style="margin: 0">Liner Sharpener</h3>
             <p>Two-in-one: sharpens regular and fat pencils. Add one to your liner order for $6.</p>
@@ -317,7 +320,7 @@ document.querySelectorAll('.thumbs').forEach(function (row) {
     var b = e.target.closest('button'); if (!b) return;
     var main = row.previousElementSibling.querySelector('.main-pic');
     main.src = b.dataset.src; main.alt = b.dataset.alt;
-    main.style.objectFit = /-swatch\./.test(b.dataset.src) ? 'cover' : 'contain';
+    main.style.objectFit = (/-swatch\./.test(b.dataset.src) && !main.closest(".sq")) ? "cover" : "contain";
     row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
   });
 });
