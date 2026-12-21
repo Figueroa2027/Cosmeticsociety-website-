@@ -286,3 +286,9 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .hero-light .hero-overlay { align-items: center; text-align: center; padding: 26px 20px 34px; }
   .hero-light .hero-overlay .hero-actions { justify-content: center; }
 }
+/* Square white gallery frames (Bare Minimum, Elevated Glow, Sharpener) */
+.product-photo.sq { aspect-ratio: 1 / 1; background: #fff; }
+.product-photo.sq img.main-pic { object-fit: contain; }
+.addon-gallery { flex: none; width: 200px; display: flex; flex-direction: column; gap: 8px; }
+.addon .addon-gallery .product-photo { width: 100%; }
+@media (max-width: 640px) { .addon-gallery { width: 100%; max-width: 320px; margin: 0 auto; } .addon .addon-gallery .product-photo { width: 100%; } }
