@@ -249,3 +249,5 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .grid-5 .product-name { font-size: 17px; }
 }
+.bold-band picture { display: contents; }
+@media (max-width: 760px) { .bold-band picture { display: block; order: 2; } .bold-band picture img { aspect-ratio: 1 / 1; object-position: center; width: 100%; } }
