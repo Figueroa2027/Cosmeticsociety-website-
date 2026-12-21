@@ -207,3 +207,9 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumbs button.on { border: 2px solid var(--black); }
 .product-photo img.main-pic { object-fit: contain; }
+
+/* Our Story: brand logo panel instead of photo */
+.about-logo { background: var(--black); display: flex; align-items: center; justify-content: center; }
+.about-logo .logo { color: #fff; font-size: clamp(18px, 2.6vw, 30px); white-space: nowrap; }
+.about-logo .logo u { border-bottom-width: 2px; padding-bottom: 4px; }
+@media (max-width: 640px) { .about-logo { aspect-ratio: 1 / 1; } }
