@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221f">
+<link rel="stylesheet" href="styles.css?v=20261221g">
 </head>
 <body id="top">
 
@@ -166,14 +166,16 @@
           <h2>Make a statement with every stroke.</h2>
           <p class="body">Five striking shades. Endless possibilities.</p>
         </div>
-        <div class="bold-pair">
-          <div class="bold-portrait"><img src="images/bold-portrait.jpg" alt="Model with bare eyes, before eyeliner"></div>
-          <div class="bold-eye"><img src="images/bold-golden-hour-eye.jpg" alt="Close-up of an eye wearing Golden Hour yellow liquid eyeliner"></div>
-        </div>
-        <div class="shade-finder">
-          <h3>Discover Your Shade</h3>
-          <img src="images/eyeliner-shades-arms.jpg" alt="All five eyeliner shades swatched on deep, medium and light skin: Midnight Noir, Green Envy, Heat Check, Golden Hour, White Lie">
-          <a class="btn btn-dark" href="#eyeliners">Shop eyeliners</a>
+        <div class="bold-layout">
+          <div class="bold-main"><img class="bold-main-pic" src="images/bold-portrait.jpg" alt="Model with bare eyes, before eyeliner"></div>
+          <div class="bold-side">
+            <div class="bold-thumbs">
+              <button type="button" class="on" data-src="images/bold-portrait.jpg" data-alt="Model with bare eyes, before eyeliner" data-fit="cover"><img src="images/bold-portrait.jpg" alt=""><span>The model</span></button>
+              <button type="button" data-src="images/bold-golden-hour-eye.jpg" data-alt="Close-up of an eye wearing Golden Hour yellow liquid eyeliner" data-fit="cover"><img src="images/bold-golden-hour-eye.jpg" alt=""><span>Golden Hour</span></button>
+              <button type="button" data-src="images/eyeliner-shades-arms.jpg" data-alt="All five eyeliner shades swatched on deep, medium and light skin: Midnight Noir, Green Envy, Heat Check, Golden Hour, White Lie" data-fit="contain"><img src="images/eyeliner-shades-arms.jpg" alt=""><span>Discover your shade</span></button>
+            </div>
+            <a class="btn btn-dark" href="#eyeliners">Shop eyeliners</a>
+          </div>
         </div>
       </div>
 
@@ -317,6 +319,16 @@ document.querySelectorAll('.thumbs').forEach(function (row) {
     var main = row.previousElementSibling.querySelector('.main-pic');
     main.src = b.dataset.src; main.alt = b.dataset.alt;
     main.style.objectFit = /-swatch\./.test(b.dataset.src) ? 'cover' : 'contain';
+    row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+});
+</script>
+<script>
+document.querySelectorAll('.bold-thumbs').forEach(function (row) {
+  row.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var main = document.querySelector('.bold-main-pic');
+    main.src = b.dataset.src; main.alt = b.dataset.alt; main.style.objectFit = b.dataset.fit;
     row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
   });
 });

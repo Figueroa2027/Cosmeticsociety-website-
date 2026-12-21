@@ -220,10 +220,22 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .bold-head .eyebrow, .bold-head h2, .bold-head .body { margin: 0; }
 .bold-head h2 { font-size: clamp(28px, 3.4vw, 42px); }
 .bold-head .body { color: var(--muted); font-size: 16px; }
-.bold-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.bold-pair > div { aspect-ratio: 4 / 5; overflow: hidden; }
-.bold-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.shade-finder { margin: 72px auto 0; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-.shade-finder h3 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 0; }
-.shade-finder img { width: 100%; height: auto; display: block; }
-@media (max-width: 640px) { .bold { margin-top: 64px; } .bold-pair { gap: 10px; } .shade-finder { margin-top: 48px; } }
+.bold-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: center; max-width: 1000px; margin: 0 auto; }
+.bold-main { aspect-ratio: 4 / 5; overflow: hidden; background: #EADED2; }
+.bold-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bold-side { display: flex; flex-direction: column; gap: 24px; }
+.bold-thumbs { display: flex; flex-direction: column; gap: 16px; }
+.bold-thumbs button { display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--black); }
+.bold-thumbs img { width: 140px; height: 140px; object-fit: cover; display: block; border: 1px solid var(--line); flex: none; }
+.bold-thumbs span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.bold-thumbs button.on img { border: 2px solid var(--black); }
+.bold-side .btn { align-self: flex-start; }
+@media (max-width: 760px) {
+  .bold { margin-top: 64px; }
+  .bold-layout { grid-template-columns: 1fr; gap: 16px; }
+  .bold-thumbs { flex-direction: row; gap: 10px; }
+  .bold-thumbs button { flex: 1; flex-direction: column; align-items: stretch; gap: 6px; text-align: center; }
+  .bold-thumbs img { width: 100%; height: auto; aspect-ratio: 1; }
+  .bold-thumbs span { font-size: 10px; letter-spacing: .1em; }
+  .bold-side .btn { align-self: center; }
+}
