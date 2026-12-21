@@ -215,15 +215,15 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 @media (max-width: 640px) { .about-logo { aspect-ratio: 1 / 1; } }
 
 /* The Bold Collection (eyeliner feature) */
-.bold { margin-top: 96px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: stretch; }
-.bold-portrait { overflow: hidden; background: #F5E2D6; }
-.bold-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bold-side { display: flex; flex-direction: column; gap: 32px; justify-content: center; }
-.bold-eye { aspect-ratio: 1 / 1; overflow: hidden; max-width: 420px; }
-.bold-eye img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bold-text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.bold-text .eyebrow { margin: 0; }
-.bold-text h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0; }
-.bold-text .body { margin: 0; color: var(--muted); font-size: 16px; }
-.bold-text .btn { margin-top: 8px; }
-@media (max-width: 760px) { .bold { grid-template-columns: 1fr; gap: 24px; margin-top: 64px; } .bold-eye { max-width: none; } }
+.bold { margin-top: 96px; }
+.bold-head { margin-bottom: 36px; }
+.bold-head .eyebrow, .bold-head h2, .bold-head .body { margin: 0; }
+.bold-head h2 { font-size: clamp(28px, 3.4vw, 42px); }
+.bold-head .body { color: var(--muted); font-size: 16px; }
+.bold-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bold-pair > div { aspect-ratio: 4 / 5; overflow: hidden; }
+.bold-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shade-finder { margin: 72px auto 0; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.shade-finder h3 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 0; }
+.shade-finder img { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .bold { margin-top: 64px; } .bold-pair { gap: 10px; } .shade-finder { margin-top: 48px; } }
