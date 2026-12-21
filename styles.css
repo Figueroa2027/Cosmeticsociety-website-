@@ -251,3 +251,16 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 }
 .bold-band picture { display: contents; }
 @media (max-width: 760px) { .bold-band picture { display: block; order: 2; } .bold-band picture img { aspect-ratio: 1 / 1; object-position: center; width: 100%; } }
+/* Eyeliner section, simplified (Enid 12-21): both tiles on all screens, no captions, tighter spacing */
+.bold-extras { margin: 40px 0 0; }
+.eyeliners-list { margin-top: 56px; }
+.eyeliners-list .section-head { margin-bottom: 32px; }
+@media (max-width: 760px) {
+  .bold-tile-eye { display: flex; }
+  .bold-tile-arms { flex: 0 1 260px; }
+  .bold-tile-arms img { aspect-ratio: 1; }
+  .bold-band-text { padding: 32px 20px 28px; }
+  .bold-extras { margin-top: 20px; }
+  .eyeliners-list { margin-top: 40px; }
+  .eyeliners-list .section-head { margin-bottom: 24px; }
+}
