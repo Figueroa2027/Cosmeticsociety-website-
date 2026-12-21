@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221b">
+<link rel="stylesheet" href="styles.css?v=20261221c">
 </head>
 <body id="top">
 
@@ -54,14 +54,16 @@
       </div>
       <div class="grid grid-3">
         <article class="product">
-          <div class="product-photo"><img src="images/it-girl.jpg" alt="It Girl light pink lip gloss by The Cosmetic Society"><img class="swatch-pic" src="images/it-girl-swatch.jpg" alt="It Girl swatch on skin"></div>
+          <div class="product-photo"><img class="main-pic" src="images/it-girl-studio.jpg" alt="It Girl light pink lip gloss by The Cosmetic Society"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/it-girl-studio.jpg" data-alt="It Girl light pink lip gloss by The Cosmetic Society" aria-label="It Girl: product photo"><img src="images/it-girl-studio.jpg" alt=""></button><button type="button" data-src="images/it-girl-stroke.jpg" data-alt="It Girl color swatch" aria-label="It Girl: color swatch"><img src="images/it-girl-stroke.jpg" alt=""></button><button type="button" data-src="images/it-girl-swatch.jpg" data-alt="It Girl swatch on skin" aria-label="It Girl: on skin"><img src="images/it-girl-swatch.jpg" alt=""></button></div>
           <h3 class="product-name">It Girl</h3>
           <span class="product-type">Lip gloss · Light pink</span>
           <span class="price">$18</span>
           <a class="btn btn-dark" href="https://thecosmeticsociety.square.site/product/it-girl-lip-gloss/G3N5TFMLMZBPEXUSOZ3PILTY" target="_blank" rel="noopener">Buy now</a>
         </article>
         <article class="product">
-          <div class="product-photo"><img src="images/rich-standard.jpg" alt="Rich Standard nude lip gloss by The Cosmetic Society"><img class="swatch-pic" src="images/rich-standard-swatch.jpg" alt="Rich Standard swatch on skin"></div>
+          <div class="product-photo"><img class="main-pic" src="images/rich-standard-studio.jpg" alt="Rich Standard nude lip gloss by The Cosmetic Society"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/rich-standard-studio.jpg" data-alt="Rich Standard nude lip gloss by The Cosmetic Society" aria-label="Rich Standard: product photo"><img src="images/rich-standard-studio.jpg" alt=""></button><button type="button" data-src="images/rich-standard-stroke.jpg" data-alt="Rich Standard color swatch" aria-label="Rich Standard: color swatch"><img src="images/rich-standard-stroke.jpg" alt=""></button><button type="button" data-src="images/rich-standard-swatch.jpg" data-alt="Rich Standard swatch on skin" aria-label="Rich Standard: on skin"><img src="images/rich-standard-swatch.jpg" alt=""></button></div>
           <h3 class="product-name">Rich Standard</h3>
           <span class="product-type">Lip gloss · Peachy nude with shimmer</span>
           <span class="price">$18</span>
@@ -136,7 +138,8 @@
             <a class="btn btn-outline" href="https://thecosmeticsociety.square.site/product/defined-cocoa-lip-liner/7SC4KVIA5ZEHJLHUDMTZNOR3" target="_blank" rel="noopener">Buy now</a>
           </article>
           <article class="product">
-            <div class="product-photo"><img src="images/after-hours.jpg" alt="After Hours deep burgundy lip liner by The Cosmetic Society"><img class="swatch-pic" src="images/after-hours-swatch.jpg" alt="After Hours swatch on skin"></div>
+            <div class="product-photo"><img class="main-pic" src="images/after-hours-studio.jpg" alt="After Hours deep burgundy lip liner by The Cosmetic Society"></div>
+          <div class="thumbs"><button type="button" class="on" data-src="images/after-hours-studio.jpg" data-alt="After Hours deep burgundy lip liner by The Cosmetic Society" aria-label="After Hours: product photo"><img src="images/after-hours-studio.jpg" alt=""></button><button type="button" data-src="images/after-hours-stroke.jpg" data-alt="After Hours color swatch" aria-label="After Hours: color swatch"><img src="images/after-hours-stroke.jpg" alt=""></button><button type="button" data-src="images/after-hours-swatch.jpg" data-alt="After Hours swatch on skin" aria-label="After Hours: on skin"><img src="images/after-hours-swatch.jpg" alt=""></button></div>
             <h3 class="product-name">After Hours</h3>
             <span class="product-type">Deep burgundy with plum undertones</span>
             <span class="price">$12</span>
@@ -290,5 +293,16 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+<script>
+document.querySelectorAll('.thumbs').forEach(function (row) {
+  row.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var main = row.previousElementSibling.querySelector('.main-pic');
+    main.src = b.dataset.src; main.alt = b.dataset.alt;
+    main.style.objectFit = /-swatch\./.test(b.dataset.src) ? 'cover' : 'contain';
+    row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+});
+</script>
 </body>
 </html>

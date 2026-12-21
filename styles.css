@@ -199,3 +199,11 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 /* Small round skin swatch in the corner of a product photo */
 .product-photo { position: relative; }
 .product-photo img.swatch-pic { position: absolute; right: 12px; bottom: 12px; width: 28%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); object-fit: cover; }
+
+/* Product gallery: white studio photos + tap thumbnails (product / color / on skin) */
+.product-photo:has(.main-pic) { background: #fff; }
+.thumbs { display: flex; gap: 8px; margin-top: 2px; }
+.thumbs button { width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); background: #fff; cursor: pointer; overflow: hidden; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs button.on { border: 2px solid var(--black); }
+.product-photo img.main-pic { object-fit: contain; }
