@@ -276,3 +276,13 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .bold-extras { margin-top: 16px; }
   .bold-tile-arms, .bold-extras .bold-tile-arms { flex: 1 1 100%; max-width: none; }
 }
+/* Mobile hero + header (Enid approved 12-21): bigger hero photo, centered text, one-line menu */
+@media (max-width: 640px) {
+  .topbar { font-size: 9.5px; letter-spacing: .14em; padding: 8px 10px; }
+  .site-header .wrap { gap: 8px; padding-top: 12px; padding-bottom: 10px; }
+  .site-header .logo { font-size: 17px; }
+  .nav { flex-wrap: nowrap; gap: 12px; font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
+  .hero-light img, .hero-full.hero-light img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 58% 30%; width: 100%; }
+  .hero-light .hero-overlay { align-items: center; text-align: center; padding: 26px 20px 34px; }
+  .hero-light .hero-overlay .hero-actions { justify-content: center; }
+}
