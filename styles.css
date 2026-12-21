@@ -196,3 +196,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .band-bar { position: static; justify-content: center; padding: 16px 20px 24px; }
 }
 .copyright a { color: inherit; text-decoration: underline; }
+/* Small round skin swatch in the corner of a product photo */
+.product-photo { position: relative; }
+.product-photo img.swatch-pic { position: absolute; right: 12px; bottom: 12px; width: 28%; height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); object-fit: cover; }
