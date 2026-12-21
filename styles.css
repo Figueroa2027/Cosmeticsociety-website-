@@ -215,7 +215,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 @media (max-width: 640px) { .about-logo { aspect-ratio: 1 / 1; } }
 
 /* The Bold Collection (eyeliner feature): full-width banner + two clickable tiles */
-.bold-band { position: relative; width: 100%; aspect-ratio: 24 / 11; max-height: 720px; overflow: hidden; background: #F3DED1; }
+.bold-band { position: relative; width: 100%; aspect-ratio: 24 / 11; max-height: 720px; overflow: hidden; background: #E2D9D3; }
 .bold-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
 .bold-band-text { position: absolute; top: 0; bottom: 0; left: 0; width: min(40%, 480px); padding-left: clamp(20px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
 .bold-band-text .eyebrow, .bold-band-text h2, .bold-band-text .body { margin: 0; }
@@ -237,4 +237,15 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .bold-band-text { position: static; width: auto; padding: 28px 20px 8px; align-items: center; text-align: center; }
   .bold-extras { gap: 12px; margin: 24px 0 48px; }
   .bold-tile span { font-size: 10px; }
+}
+/* Bold Collection on phones: heading, model, arm swatches (full width, readable), then eyeliners 2 per row */
+@media (max-width: 760px) {
+  .bold-band { display: flex; flex-direction: column; }
+  .bold-band-text { order: 1; padding: 32px 20px 24px; }
+  .bold-band img { order: 2; }
+  .bold-tile-eye { display: none; }
+  .bold-tile-arms { flex: 1 1 100%; }
+  .bold-tile-arms img { aspect-ratio: auto; }
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-5 .product-name { font-size: 17px; }
 }
