@@ -332,3 +332,4 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .mini-shade .dot { width: 40px; height: 40px; }
   .mini-shade .nm { font-size: 12px; }
 }
+.about-photo.about-photo-sq { aspect-ratio: 1 / 1; }
