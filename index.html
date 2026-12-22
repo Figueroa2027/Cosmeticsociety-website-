@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222e">
+<link rel="stylesheet" href="styles.css?v=20261222f">
 </head>
 <body id="top">
 
@@ -86,7 +86,8 @@
         </div>
         <div class="mini-card">
           <div class="mini-photo">
-            <img id="mini-img" src="images/mini-gloss-out-loud.jpg" alt="Out Loud matte liquid lipstick with its color swatch">
+            <video id="mini-video" src="images/mini-collection.mp4" poster="images/mini-collection-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="The Mini Collection: all ten shades"></video>
+            <img id="mini-img" src="images/mini-gloss-out-loud.jpg" alt="Out Loud matte liquid lipstick with its color swatch" hidden>
             <div id="mini-soon" class="mini-soon" hidden><span class="mini-soon-dot"></span><span>Photo coming soon</span></div>
           </div>
           <div class="mini-info">
@@ -339,7 +340,7 @@ document.querySelectorAll('.thumbs').forEach(function (row) {
 (function(){var bs=document.querySelectorAll('.mini-shade');if(!bs.length)return;
 var img=document.getElementById('mini-img'),soon=document.getElementById('mini-soon'),nm=document.getElementById('mini-name'),fin=document.getElementById('mini-finish'),note=document.getElementById('mini-note-name');
 bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false')});b.classList.add('is-on');b.setAttribute('aria-pressed','true');
-var n=b.dataset.name;nm.textContent=n;note.textContent=n;fin.textContent=b.dataset.finish||'';fin.hidden=!b.dataset.finish;
+var v=document.getElementById('mini-video');if(v){v.pause();v.hidden=true}var n=b.dataset.name;nm.textContent=n;note.textContent=n;fin.textContent=b.dataset.finish||'';fin.hidden=!b.dataset.finish;
 if(b.dataset.img){img.src=b.dataset.img;img.alt=n+' '+(b.dataset.finish||'mini')+' with its color swatch';img.hidden=false;soon.hidden=true}else{img.hidden=true;soon.hidden=false;soon.querySelector('.mini-soon-dot').style.background=b.dataset.color}})})})();
 </script>
 </body>

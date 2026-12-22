@@ -333,3 +333,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .mini-shade .nm { font-size: 12px; }
 }
 .about-photo.about-photo-sq { aspect-ratio: 1 / 1; }
+.mini-photo video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; background: #fff; }
+.mini-photo video[hidden] { display: none; }
+.mini-photo video::-webkit-media-controls { display: none !important; }
