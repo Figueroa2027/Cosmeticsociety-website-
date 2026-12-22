@@ -303,3 +303,5 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 @media (max-width: 760px) { .complexion { grid-template-columns: 1fr; gap: 28px; } .complexion-text { align-items: center; text-align: center; } }
 .page ul { margin: 8px 0 16px; padding-left: 22px; }
 .page li { margin: 4px 0; }
+.mini-shown { margin: 0; flex: none; width: 150px; }
+.mini-shown figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .04em; color: var(--text); text-align: center; line-height: 1.4; }
