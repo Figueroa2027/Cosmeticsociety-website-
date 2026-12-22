@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222f">
+<link rel="stylesheet" href="styles.css?v=20261222g">
 </head>
 <body id="top">
 
@@ -33,25 +33,54 @@
 </header>
 
 <main>
-  <section class="hero-full hero-light">
-    <!-- HERO PHOTO: full model photo with text over it (Enid asked to show all her hair) -->
-    <img src="images/gloss-model-full.jpg" alt="Model holding The Cosmetic Society pink lip gloss">
-    <div class="hero-overlay">
-      <h1>An Elevated Standard of Beauty</h1>
-      <p class="lead">Premium beauty essentials crafted to enhance your natural beauty with effortless elegance and lasting confidence.</p>
-      <div class="hero-actions">
-        <a class="btn btn-light" href="#shop">Shop now</a>
+  <section class="hs" id="home-slides" aria-roledescription="carousel" aria-label="Featured">
+    <div class="hs-track">
+      <div class="hs-slide hs-s1 is-on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <a class="hs-media" href="#shop" tabindex="-1" aria-hidden="true"><img src="images/home/slide-elevated-1672.jpg" srcset="images/home/slide-elevated-900.jpg 900w, images/home/slide-elevated-1672.jpg 1672w" sizes="100vw" width="1672" height="941" alt=""></a>
+        <div class="hs-copy">
+          <h2 class="hs-h">An Elevated Standard of Beauty.</h2>
+          <a class="hs-btn" href="#shop">Shop Now</a>
+        </div>
+      </div>
+      <div class="hs-slide hs-s2" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+        <a class="hs-media" href="#eyeliners" tabindex="-1" aria-hidden="true"><img src="images/home/slide-brave-1672.jpg" srcset="images/home/slide-brave-900.jpg 900w, images/home/slide-brave-1672.jpg 1672w" sizes="100vw" width="1672" height="941" alt="" loading="lazy"></a>
+        <div class="hs-copy">
+          <h2 class="hs-h">The Brave Collection</h2>
+          <p class="hs-line">Beauty without permission.</p>
+          <a class="hs-btn" href="#eyeliners" tabindex="-1">Shop the Collection</a>
+        </div>
+      </div>
+      <div class="hs-slide hs-s3" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+        <a class="hs-media" href="#minis" tabindex="-1" aria-hidden="true"><video class="hs-video" muted loop playsinline preload="none" poster="images/home/minis-cover-800.jpg" disablepictureinpicture data-src="images/mini-collection-v2.mp4"></video></a>
+        <div class="hs-copy">
+          <h2 class="hs-h">The Mini Collection</h2>
+          <p class="hs-line">Mini lip glosses and liquid lipsticks. $10 each.</p>
+          <a class="hs-btn" href="#minis" tabindex="-1">Shop the Minis</a>
+        </div>
+      </div>
+      <div class="hs-slide hs-s4" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+        <div class="hs-media"><img src="images/home/slide-coming-soon-1672.jpg" srcset="images/home/slide-coming-soon-900.jpg 900w, images/home/slide-coming-soon-1672.jpg 1672w" sizes="100vw" width="1672" height="941" alt="" loading="lazy"></div>
+        <div class="hs-copy">
+          <p class="hs-status">COMING SOON</p>
+          <h2 class="hs-h">Something to Blush About.</h2>
+          <p class="hs-line">A little pink is coming your way.</p>
+        </div>
       </div>
     </div>
+    <div class="hs-ctrl">
+      <button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous slide">&#8249;</button>
+      <div class="hs-dots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button></div>
+      <button type="button" class="hs-arrow" data-dir="1" aria-label="Next slide">&#8250;</button>
+      <button type="button" class="hs-pause" aria-label="Pause slideshow">&#10073;&#10073;</button>
+    </div>
   </section>
-
-  
 
   <section class="shop" id="shop">
     <div class="wrap">
       <div class="section-head">
         <h2>Lip Gloss</h2>
       </div>
+      <div class="gloss-feature"><img src="images/gloss-model-full.jpg" width="1774" height="887" alt="Model holding The Cosmetic Society pink lip gloss" loading="lazy"></div>
       <div class="grid grid-3">
         <article class="product">
           <div class="product-photo"><img class="main-pic" src="images/it-girl-duo2.jpg" alt="It Girl with its color swatch"></div>
@@ -86,7 +115,7 @@
         </div>
         <div class="mini-card">
           <div class="mini-photo">
-            <video id="mini-video" src="images/mini-collection.mp4" poster="images/mini-collection-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="The Mini Collection: all ten shades"></video>
+            <video id="mini-video" data-src="images/mini-collection-v2.mp4" poster="images/home/minis-cover-800.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="The Mini Collection: all ten shades"></video>
             <img id="mini-img" src="images/mini-gloss-out-loud.jpg" alt="Out Loud matte liquid lipstick with its color swatch" hidden>
             <div id="mini-soon" class="mini-soon" hidden><span class="mini-soon-dot"></span><span>Photo coming soon</span></div>
           </div>
@@ -343,5 +372,6 @@ bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function
 var v=document.getElementById('mini-video');if(v){v.pause();v.hidden=true}var n=b.dataset.name;nm.textContent=n;note.textContent=n;fin.textContent=b.dataset.finish||'';fin.hidden=!b.dataset.finish;
 if(b.dataset.img){img.src=b.dataset.img;img.alt=n+' '+(b.dataset.finish||'mini')+' with its color swatch';img.hidden=false;soon.hidden=true}else{img.hidden=true;soon.hidden=false;soon.querySelector('.mini-soon-dot').style.background=b.dataset.color}})})})();
 </script>
+<script src="home-slides.js?v=1" defer></script>
 </body>
 </html>

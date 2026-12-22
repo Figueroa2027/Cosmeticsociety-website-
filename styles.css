@@ -336,3 +336,55 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .mini-photo video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; background: #fff; }
 .mini-photo video[hidden] { display: none; }
 .mini-photo video::-webkit-media-controls { display: none !important; }
+
+/* ===== Homepage rotating banner (2026-12-22) ===== */
+.hs { position: relative; background: #0F0D0C; overflow: hidden; outline: none; }
+.hs-track { display: grid; }
+.hs-slide { grid-area: 1 / 1; position: relative; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
+.hs-slide.is-on { opacity: 1; visibility: visible; transition: opacity .9s ease, visibility 0s; z-index: 1; }
+.hs-media { display: block; aspect-ratio: 1672 / 941; width: 100%; }
+.hs-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hs-copy { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
+.hs-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 56px); line-height: 1.08; margin: 0; }
+.hs-line { margin: 0; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.5; }
+.hs-status { margin: 0; font-size: 12px; letter-spacing: .24em; font-weight: 700; }
+.hs-btn { display: inline-block; padding: 15px 30px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; text-decoration: none; border: 1px solid currentColor; }
+.hs-btn:focus-visible, .hs-ctrl button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 4px #0F0D0C; }
+
+.hs-s1 { background: #12052A; color: #fff; }
+.hs-s1 .hs-copy { left: clamp(20px, 3.5vw, 64px); width: 24%; }
+.hs-s1 .hs-btn { background: #fff; color: #0F0D0C; border-color: #fff; }
+.hs-s2 { background: #3B1832; color: #fff; }
+.hs-s2 .hs-copy { right: clamp(24px, 5vw, 96px); width: 34%; }
+.hs-s2 .hs-btn { background: #fff; color: #0F0D0C; border-color: #fff; }
+.hs-s3 { background: #fff; color: #0F0D0C; }
+.hs-s3 .hs-media { display: flex; align-items: center; justify-content: center; padding-right: 42%; background: #fff; box-sizing: border-box; }
+.hs-s3 .hs-video { height: 94%; aspect-ratio: 1 / 1; width: auto; max-width: 100%; display: block; background: #fff; pointer-events: none; }
+.hs-s3 .hs-copy { left: 58%; width: 34%; }
+.hs-s3 .hs-btn { background: #0F0D0C; color: #fff; border-color: #0F0D0C; }
+.hs-s4 { background: #EEB3CD; color: #0F0D0C; }
+.hs-s4 .hs-copy { left: clamp(24px, 5vw, 96px); width: 34%; }
+.hs-s4 .hs-status { color: #5A2A40; }
+
+.hs-ctrl { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: rgba(255,255,255,.9); border-radius: 999px; }
+.hs-ctrl button { appearance: none; border: 0; background: transparent; cursor: pointer; color: #0F0D0C; min-width: 32px; min-height: 32px; font-size: 18px; line-height: 1; padding: 0; border-radius: 999px; }
+.hs-pause { font-size: 11px !important; letter-spacing: -2px; }
+.hs-pause.is-paused { letter-spacing: 0; font-size: 12px !important; }
+.hs-dots { display: flex; align-items: center; }
+.hs-dots button { position: relative; min-width: 28px; }
+.hs-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; border: 1px solid #0F0D0C; box-sizing: border-box; }
+.hs-dots button[aria-current="true"]::after { background: #0F0D0C; }
+
+@media (max-width: 760px) {
+  .hs-copy { position: static; width: auto !important; padding: 26px 20px 76px; gap: 14px; }
+  .hs-h { font-size: 30px; }
+  .hs-s3 .hs-media { padding-right: 0; }
+  .hs-s3 .hs-video { height: 100%; }
+  .hs-ctrl { bottom: 16px; }
+  .hs-btn { padding: 14px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-slide, .hs-slide.is-on { transition: none; } }
+
+/* Daughter's photo above the full-size glosses */
+.gloss-feature { margin: 0 auto 48px; max-width: 1200px; }
+.gloss-feature img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
