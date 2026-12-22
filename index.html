@@ -79,32 +79,35 @@
         </article>
       </div>
 
-      <div class="liners" id="minis">
+      <div class="liners mini-collection" id="minis">
         <div class="section-head">
-          <h2>Mini Gloss</h2>
-          <p style="margin: 0; color: var(--muted)">Ten shades in a take-anywhere size. $10 each.</p>
+          <h2>The Mini Collection</h2>
+          <p style="margin: 0; color: var(--muted)">Ten shades of lip gloss and liquid lipstick.</p>
         </div>
-        <div class="addon">
-          <figure class="mini-shown"><div class="product-photo sq"><img class="main-pic" src="images/mini-gloss-out-loud.jpg" alt="Out Loud matte liquid lipstick with its color swatch"></div><figcaption>Out Loud &middot; Matte Liquid Lipstick</figcaption></figure>
-          <div class="addon-text">
-            <h3 class="product-name" style="margin: 0">Mini Gloss</h3>
-            <p>Pick your shade at checkout.</p>
-            <ul class="shade-chips">
-            <li>Peach Me</li>
-            <li>Strike</li>
-            <li>Adel 19</li>
-            <li>Out Loud</li>
-            <li>Blush Me</li>
-            <li>Barbie Pink</li>
-            <li>Deep</li>
-            <li>Over Night</li>
-            <li>Solar</li>
-            <li>Pinky</li>
-            </ul>
+        <div class="mini-card">
+          <div class="mini-photo">
+            <img id="mini-img" src="images/mini-gloss-out-loud.jpg" alt="Out Loud matte liquid lipstick with its color swatch">
+            <div id="mini-soon" class="mini-soon" hidden><span class="mini-soon-dot"></span><span>Photo coming soon</span></div>
           </div>
-          <div class="addon-buy">
-            <span class="price">$10</span>
-            <a class="btn btn-dark" href="https://thecosmeticsociety.square.site/product/mini-gloss/F4NNLAHGURMZ4XGF3QFKO5DW" target="_blank" rel="noopener">Buy now</a>
+          <div class="mini-info">
+            <div class="mini-title"><h3 id="mini-name">Out Loud</h3><span class="price">$10</span></div>
+            <p id="mini-finish" class="mini-finish">Matte Liquid Lipstick</p>
+            <hr>
+            <p class="mini-choose">Choose your shade</p>
+            <div class="mini-shades" role="group" aria-label="Choose your shade">
+              <button type="button" class="mini-shade" data-name="Peach Me" data-color="#E1A687" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#E1A687"></span><span class="nm">Peach Me</span></button>
+              <button type="button" class="mini-shade" data-name="Strike" data-color="#AF4140" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#AF4140"></span><span class="nm">Strike</span></button>
+              <button type="button" class="mini-shade" data-name="Adel 19" data-color="#A26D58" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#A26D58"></span><span class="nm">Adel 19</span></button>
+              <button type="button" class="mini-shade is-on" data-name="Out Loud" data-color="#8D5B67" data-img="images/mini-gloss-out-loud.jpg" data-finish="Matte Liquid Lipstick" aria-pressed="true"><span class="dot" style="background:#8D5B67"></span><span class="nm">Out Loud</span></button>
+              <button type="button" class="mini-shade" data-name="Blush Me" data-color="#D39698" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#D39698"></span><span class="nm">Blush Me</span></button>
+              <button type="button" class="mini-shade" data-name="Barbie Pink" data-color="#D45890" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#D45890"></span><span class="nm">Barbie Pink</span></button>
+              <button type="button" class="mini-shade" data-name="Deep" data-color="#5E343A" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#5E343A"></span><span class="nm">Deep</span></button>
+              <button type="button" class="mini-shade" data-name="Over Night" data-color="#4A2334" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#4A2334"></span><span class="nm">Over Night</span></button>
+              <button type="button" class="mini-shade" data-name="Solar" data-color="#CD7B4E" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#CD7B4E"></span><span class="nm">Solar</span></button>
+              <button type="button" class="mini-shade" data-name="Pinky" data-color="#E2ADB9" data-img="" data-finish="" aria-pressed="false"><span class="dot" style="background:#E2ADB9"></span><span class="nm">Pinky</span></button>
+            </div>
+            <a class="btn btn-dark mini-buy" href="https://thecosmeticsociety.square.site/product/mini-gloss/F4NNLAHGURMZ4XGF3QFKO5DW" target="_blank" rel="noopener">Buy now</a>
+            <p class="mini-note">Select <span id="mini-note-name">Out Loud</span> again at checkout.</p>
           </div>
         </div>
       </div>
@@ -334,6 +337,13 @@ document.querySelectorAll('.thumbs').forEach(function (row) {
   box.addEventListener('click', function (e) { if (e.target !== img) box.hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.hidden = true; });
 })();
+</script>
+<script>
+(function(){var bs=document.querySelectorAll('.mini-shade');if(!bs.length)return;
+var img=document.getElementById('mini-img'),soon=document.getElementById('mini-soon'),nm=document.getElementById('mini-name'),fin=document.getElementById('mini-finish'),note=document.getElementById('mini-note-name');
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false')});b.classList.add('is-on');b.setAttribute('aria-pressed','true');
+var n=b.dataset.name;nm.textContent=n;note.textContent=n;fin.textContent=b.dataset.finish||'';fin.hidden=!b.dataset.finish;
+if(b.dataset.img){img.src=b.dataset.img;img.alt=n+' '+(b.dataset.finish||'mini')+' with its color swatch';img.hidden=false;soon.hidden=true}else{img.hidden=true;soon.hidden=false;soon.querySelector('.mini-soon-dot').style.background=b.dataset.color}})})})();
 </script>
 </body>
 </html>
