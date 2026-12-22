@@ -388,3 +388,17 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 /* Daughter's photo above the full-size glosses */
 .gloss-feature { margin: 0 auto 48px; max-width: 1200px; }
 .gloss-feature img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+
+/* Lip Gloss feature: champagne rose background + lettering on the left (mauve alt: images/gloss-model-mauve.jpg, #A3818B, white text) */
+.gloss-feature { position: relative; background: #E3C5B9; }
+.gf-media { display: block; }
+.gf-copy { position: absolute; top: 0; bottom: 0; left: clamp(24px, 5vw, 64px); width: 30%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; color: #0F0D0C; }
+.gf-h { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; margin: 0; color: #0F0D0C; }
+.gf-line { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(16px, 1.4vw, 20px); color: #0F0D0C; }
+.gf-btn { display: inline-block; margin-top: 6px; padding: 15px 30px; background: #0F0D0C; color: #fff; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; text-decoration: none; }
+.gf-btn:focus-visible { outline: 2px solid #0F0D0C; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .gloss-feature img { aspect-ratio: 4 / 3; object-position: 68% 50%; }
+  .gf-copy { position: static; width: auto; padding: 24px 20px 28px; gap: 12px; }
+  .gf-h { font-size: 28px; }
+}
