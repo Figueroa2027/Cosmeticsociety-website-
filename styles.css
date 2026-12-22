@@ -305,3 +305,30 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .page li { margin: 4px 0; }
 .mini-shown { margin: 0; flex: none; width: 150px; }
 .mini-shown figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .04em; color: var(--text); text-align: center; line-height: 1.4; }
+/* The Mini Collection */
+.mini-card { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 1040px; margin: 0 auto; }
+.mini-photo { background: #fff; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.mini-photo img { width: 100%; height: 100%; object-fit: contain; }
+.mini-photo img[hidden], .mini-soon[hidden] { display: none; }
+.mini-soon { display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.mini-soon-dot { width: 120px; height: 120px; border-radius: 50%; }
+.mini-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.mini-title h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 40px; color: var(--black); }
+.mini-title .price { font-size: 22px; }
+.mini-finish { margin: 8px 0 0; font-size: 17px; color: var(--text); }
+.mini-finish[hidden] { display: none; }
+.mini-info hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.mini-choose { margin: 0 0 18px; font-size: 16px; color: var(--black); }
+.mini-shades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 8px; margin-bottom: 28px; }
+.mini-shade { background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; font: inherit; color: var(--black); }
+.mini-shade .dot { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 3px var(--ground), 0 0 0 4px transparent; transition: box-shadow .15s; }
+.mini-shade.is-on .dot { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--black); }
+.mini-shade .nm { font-size: 13px; text-align: center; line-height: 1.3; }
+.mini-buy { display: block; width: 100%; }
+.mini-note { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) {
+  .mini-card { grid-template-columns: 1fr; gap: 24px; }
+  .mini-title h3 { font-size: 32px; }
+  .mini-shade .dot { width: 40px; height: 40px; }
+  .mini-shade .nm { font-size: 12px; }
+}
