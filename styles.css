@@ -439,3 +439,6 @@ body.bag-on { overflow: hidden; }
 @media (max-width: 760px) { .bag-btn { right: 6px; } }
 .bag-float { position: fixed; left: 16px; bottom: 18px; z-index: 900; appearance: none; border: 0; background: var(--black); color: #fff; padding: 13px 18px; border-radius: 999px; font: 700 12px/1 Lato, sans-serif; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; }
 .bag-float[hidden] { display: none; }
+.bag-where { border: 0; padding: 0; margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.bag-where legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
+.bag-where label { display: flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }

@@ -60,7 +60,10 @@
     '<div class="bag-ship"></div><ul class="bag-list"></ul>' +
     '<div class="bag-foot"><div class="bag-row"><span>Subtotal</span><b class="bag-sub"></b></div>' +
     '<div class="bag-row bag-muted"><span>Shipping</span><span class="bag-shipamt"></span></div>' +
-    '<p class="bag-note">Florida sales tax is added at checkout.</p>' +
+    '<fieldset class="bag-where"><legend>Where is this order going?</legend>' +
+    '<label><input type="radio" name="bag-fl" value="1"> Florida</label>' +
+    '<label><input type="radio" name="bag-fl" value="0"> Another US state</label></fieldset>' +
+    '<p class="bag-note">Florida orders include 7.5% sales tax at checkout.</p>' +
     '<button type="button" class="btn btn-dark bag-go">Checkout</button>' +
     '<p class="bag-err" role="alert"></p>' +
     '<button type="button" class="bag-keep" data-close>Keep shopping</button></div></aside>';
@@ -106,9 +109,11 @@
   });
 
   go.addEventListener('click', function () {
+    var w = d.querySelector('input[name=bag-fl]:checked');
+    if (!w) { err.textContent = 'Please choose where your order is going.'; return; }
     go.disabled = true; go.textContent = 'One moment...'; err.textContent = '';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: bag.map(function (l) { return { v: l.v, q: l.q }; }) }) })
+      body: JSON.stringify({ fl: w.value === '1', items: bag.map(function (l) { return { v: l.v, q: l.q }; }) }) })
       .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
       .then(function (a) {
         if (a[0] && a[1].url) { window.location.href = a[1].url; return; }

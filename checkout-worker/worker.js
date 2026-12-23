@@ -53,8 +53,8 @@ export default {
     if (req.method !== 'POST') return reply({ ok: true, service: 'The Cosmetic Society checkout' }, 200, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'Not allowed.' }, 403, origin);
 
-    let items;
-    try { items = (await req.json()).items; } catch (e) { return reply({ error: 'Your bag could not be read.' }, 400, origin); }
+    let items, florida;
+    try { const b = await req.json(); items = b.items; florida = b.fl === true; } catch (e) { return reply({ error: 'Your bag could not be read.' }, 400, origin); }
     if (!Array.isArray(items) || !items.length || items.length > 25) return reply({ error: 'Your bag is empty.' }, 400, origin);
 
     // Combine duplicates and check every item against our own price list
@@ -85,9 +85,14 @@ export default {
       order: {
         location_id: LOCATION,
         source: { name: 'thecosmeticsociety.com' },
+        pricing_options: { auto_apply_taxes: false },
         line_items: ids.map(v => ({ catalog_object_id: v, quantity: String(qty[v]) })),
-        taxes: [{ uid: 'fl-tax', catalog_object_id: FL_TAX, scope: 'ORDER' }]
+        // Florida tax only for Florida orders. Square can't switch tax by address on these pages,
+        // so the shopper picks the state in the bag and the order check compares it with the real address.
+        ...(florida ? { taxes: [{ uid: 'fl-tax', catalog_object_id: FL_TAX, scope: 'ORDER' }] } : {}),
+        metadata: { ship_state_chosen: florida ? 'FL' : 'OTHER' }
       },
+      ...(florida ? { pre_populated_data: { buyer_address: { country: 'US', administrative_district_level_1: 'FL' } } } : {}),
       checkout_options: {
         ask_for_shipping_address: true,
         shipping_fee: { name: shipping ? 'Shipping' : 'Free shipping (orders $35+)', charge: { amount: shipping, currency: 'USD' } },
