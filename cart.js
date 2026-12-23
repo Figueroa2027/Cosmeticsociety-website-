@@ -47,6 +47,10 @@
   bagBtn.type = 'button'; bagBtn.className = 'bag-btn';
   bagBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="bag-count">0</span>';
   hdr.appendChild(bagBtn);
+  var flt = document.createElement('button');
+  flt.type = 'button'; flt.className = 'bag-float'; flt.hidden = true;
+  document.body.appendChild(flt);
+  flt.addEventListener('click', function () { open(); });
 
   // Drawer
   var d = document.createElement('div');
@@ -74,6 +78,7 @@
     bagBtn.querySelector('.bag-count').textContent = n;
     bagBtn.setAttribute('aria-label', 'Bag, ' + n + (n === 1 ? ' item' : ' items'));
     bagBtn.classList.toggle('has', n > 0);
+    flt.hidden = !n; flt.textContent = 'View bag (' + n + ')';
     list.innerHTML = '';
     if (!n) list.innerHTML = '<li class="bag-empty">Your bag is empty.</li>';
     bag.forEach(function (l, k) {

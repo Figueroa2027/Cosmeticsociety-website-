@@ -406,7 +406,7 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 
 /* ===== Bag (Add to bag + one Square checkout) ===== */
 .site-header .wrap { position: relative; }
-.bag-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: transparent; color: var(--black); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 8px; min-width: 44px; min-height: 44px; }
+.bag-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: transparent; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 8px; min-width: 44px; min-height: 44px; }
 .bag-count { font-size: 12px; font-weight: 700; }
 .bag-btn:not(.has) .bag-count { opacity: .5; }
 .bag[hidden] { display: none; }
@@ -437,3 +437,5 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
 .bag-keep { appearance: none; border: 0; background: none; width: 100%; padding: 12px; text-decoration: underline; cursor: pointer; font-size: 14px; }
 body.bag-on { overflow: hidden; }
 @media (max-width: 760px) { .bag-btn { right: 6px; } }
+.bag-float { position: fixed; left: 16px; bottom: 18px; z-index: 900; appearance: none; border: 0; background: var(--black); color: #fff; padding: 13px 18px; border-radius: 999px; font: 700 12px/1 Lato, sans-serif; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; }
+.bag-float[hidden] { display: none; }
