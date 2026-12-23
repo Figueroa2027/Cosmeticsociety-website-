@@ -403,3 +403,37 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .gf-h { font-size: 28px; }
 }
 .shop-tip { max-width: 560px; margin: 10px auto 0; font-size: 14px; line-height: 1.5; color: #5b5550; text-align: center; }
+
+/* ===== Bag (Add to bag + one Square checkout) ===== */
+.site-header .wrap { position: relative; }
+.bag-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); appearance: none; border: 0; background: transparent; color: var(--black); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 8px; min-width: 44px; min-height: 44px; }
+.bag-count { font-size: 12px; font-weight: 700; }
+.bag-btn:not(.has) .bag-count { opacity: .5; }
+.bag[hidden] { display: none; }
+.bag { position: fixed; inset: 0; z-index: 1000; }
+.bag-shade { position: absolute; inset: 0; background: rgba(15,13,12,.45); }
+.bag-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,.15); }
+.bag-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid #eee; }
+.bag-top h2 { font-size: 24px; }
+.bag-x { appearance: none; border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; min-width: 44px; min-height: 44px; }
+.bag-ship { padding: 12px 22px; background: var(--soft, #EFECE9); font-size: 14px; }
+.bag-ship:empty { display: none; }
+.bag-list { list-style: none; margin: 0; padding: 8px 22px; overflow-y: auto; flex: 1; }
+.bag-list li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0ece8; }
+.bag-list img, .bag-ph { width: 72px; height: 72px; object-fit: cover; background: #f6f3f0; flex: none; }
+.bag-info { display: flex; flex-direction: column; gap: 4px; flex: 1; font-size: 14px; }
+.bag-name { font-weight: 700; }
+.bag-qty { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.bag-qty button { appearance: none; border: 1px solid #ccc; background: #fff; min-width: 32px; min-height: 32px; cursor: pointer; font-size: 16px; }
+.bag-qty .bag-rm { border: 0; text-decoration: underline; font-size: 13px; color: #666; margin-left: auto; }
+.bag-empty { color: #777; border: 0 !important; }
+.bag-foot { padding: 16px 22px 22px; border-top: 1px solid #eee; }
+.bag-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; }
+.bag-muted { color: #666; }
+.bag-note { font-size: 12px; color: #777; margin: 4px 0 14px; }
+.bag-go { width: 100%; }
+.bag-go:disabled { opacity: .5; cursor: default; }
+.bag-err { color: #A3303C; font-size: 13px; margin: 8px 0 0; min-height: 1em; }
+.bag-keep { appearance: none; border: 0; background: none; width: 100%; padding: 12px; text-decoration: underline; cursor: pointer; font-size: 14px; }
+body.bag-on { overflow: hidden; }
+@media (max-width: 760px) { .bag-btn { right: 6px; } }
