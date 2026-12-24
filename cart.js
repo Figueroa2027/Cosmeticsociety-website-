@@ -74,7 +74,15 @@
   function close() { d.hidden = true; document.body.classList.remove('bag-on'); if (lastFocus) lastFocus.focus(); }
   bagBtn.addEventListener('click', open);
   d.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (d.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(d.querySelectorAll('button, a[href], input'), function (x) { return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
 
   function render() {
     var n = count(), s = subtotal();

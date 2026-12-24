@@ -13,11 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@400;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222h">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 </head>
 <body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="topbar">FREE SHIPPING ON ORDERS $35+ · VEGAN · CRUELTY-FREE</div>
+<section class="topbar" aria-label="Store announcement">FREE SHIPPING ON ORDERS $35+ · VEGAN · CRUELTY-FREE</section>
 
 <header class="site-header">
   <div class="wrap">
@@ -32,7 +33,8 @@
   </div>
 </header>
 
-<main>
+<main id="main">
+  <h1 class="sr-only">The Cosmetic Society: vegan, cruelty-free lip gloss, lip liners and liquid eyeliners</h1>
   <section class="hs" id="home-slides" aria-roledescription="carousel" aria-label="Featured">
     <div class="hs-track">
       <div class="hs-slide hs-s1 is-on" role="group" aria-roledescription="slide" aria-label="1 of 4">
@@ -335,24 +337,14 @@
       <a href="mailto:info@thecosmeticsociety.com">Contact us</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
     </div>
   </div>
   <p class="copyright">© 2026 The Cosmetic Society</p>
 </footer>
 
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b2481c41c947343c8217af2/1ka39lq2d';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+<script src="consent.js?v=1" defer></script>
 <script>
 document.querySelectorAll('.thumbs').forEach(function (row) {
   row.addEventListener('click', function (e) {
@@ -384,6 +376,6 @@ if(b.dataset.img){img.src=b.dataset.img;img.alt=n+' '+(b.dataset.finish||'mini')
 </script>
 <script src="home-slides.js?v=1" defer></script>
 <script>window.TCS_CHECKOUT_URL = "https://tcs-checkout.curly-math-7c83.workers.dev/"; window.TCS_SHIPPING_CENTS = 695;</script>
-<script src="cart.js?v=1" defer></script>
+<script src="cart.js?v=2" defer></script>
 </body>
 </html>
